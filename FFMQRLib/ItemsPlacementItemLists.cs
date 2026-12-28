@@ -6,9 +6,47 @@ using RomUtilities;
 using static System.Math;
 using System.ComponentModel;
 using System.Transactions;
+using System.Net.Http.Headers;
 
 namespace FFMQLib
 {
+	public enum StartingCoins
+	{
+		[Description("None")]
+		None = 0,
+		[Description("Sand Coin")]
+		SandCoin,
+		[Description("River Coin")]
+		RiverCoin,
+		[Description("Sun Coin")]
+		SunCoin,
+		[Description("Random 1")]
+		RandomOne,
+		[Description("Random 2")]
+		RandomTwo,
+		[Description("All")]
+		All,
+	}
+	public enum StartingSpells
+	{
+		[Description("None")]
+		None = 0,
+		[Description("Random 1")]
+		RandomOne,
+		[Description("Random 2")]
+		RandomTwo,
+		[Description("Random 4")]
+		RandomFour,
+	}
+	public enum StartingQuestItems
+	{
+		[Description("None")]
+		None = 0,
+		[Description("Random 1")]
+		RandomOne,
+		[Description("Random 2")]
+		RandomTwo,
+	}
 	public class ItemsList
 	{ 
 		public List<Items> LowProgression { get; set; }
@@ -189,6 +227,48 @@ namespace FFMQLib
 			{
 				ProgressionSkyCoin.Remove(Items.SkyCoin);
 			}
+
+
+			List<Items> coins = new() { Items.SandCoin, Items.RiverCoin, Items.SunCoin };
+			coins.Shuffle(rng);
+
+			Dictionary<StartingCoins, List<Items>> startingCoins = new()
+			{
+				{ StartingCoins.None, new() },
+				{ StartingCoins.SandCoin, new() { Items.SandCoin} },
+				{ StartingCoins.RiverCoin, new() { Items.RiverCoin} },
+				{ StartingCoins.SunCoin, new() { Items.SunCoin} },
+				{ StartingCoins.RandomOne, coins.GetRange(0, 1) },
+				{ StartingCoins.RandomTwo, coins.GetRange(0, 2) },
+				{ StartingCoins.All, coins.GetRange(0, 3) },
+			};
+
+			StartingItems.AddRange(startingCoins[flags.StartingCoins]);
+
+			List<Items> spells = new() { Items.CureBook, Items.HealBook, Items.ExitBook, Items.LifeBook, Items.FireBook, Items.BlizzardBook, Items.QuakeBook, Items.AeroBook, Items.ThunderSeal, Items.MeteorSeal, Items.FlareSeal, Items.WhiteSeal };
+			spells.Shuffle(rng);
+
+			Dictionary<StartingSpells, List<Items>> startingSpells = new()
+			{
+				{ StartingSpells.None, new() },
+				{ StartingSpells.RandomOne, spells.GetRange(0, 1) },
+				{ StartingSpells.RandomTwo, spells.GetRange(0, 2) },
+				{ StartingSpells.RandomFour, spells.GetRange(0, 3) },
+			};
+
+			StartingItems.AddRange(startingSpells[flags.StartingSpells]);
+
+			List<Items> questItems = new() { Items.TreeWither, Items.Elixir, Items.VenusKey, Items.MultiKey, Items.ThunderRock, Items.CaptainsCap, Items.Wakewater, Items.LibraCrest, Items.GeminiCrest, Items.MobiusCrest, Items.Mask, Items.MagicMirror };
+			questItems.Shuffle(rng);
+
+			Dictionary<StartingQuestItems, List<Items>> startingQuestItems = new()
+			{
+				{ StartingQuestItems.None, new() },
+				{ StartingQuestItems.RandomOne, questItems.GetRange(0, 1) },
+				{ StartingQuestItems.RandomTwo, questItems.GetRange(0, 2) },
+			};
+
+			StartingItems.AddRange(startingQuestItems[flags.StartingQuestItems]);
 
 			// Remove Starting Items
 			ProgressionBombs.RemoveAll(x => StartingItems.Contains(x));

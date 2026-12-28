@@ -31,6 +31,9 @@ namespace FFMQLib
 			get => SkyCoinMode == SkyCoinModes.ShatteredSkyCoin ? internalSkyCoinFragmentsQty : SkyCoinFragmentsQty.Mid24;
 			set => internalSkyCoinFragmentsQty = value;
 		}
+		public StartingCoins StartingCoins { get; set; } = StartingCoins.None;
+		public StartingSpells StartingSpells { get; set; } = StartingSpells.None;
+		public StartingQuestItems StartingQuestItems { get; set; } = StartingQuestItems.None;
 
 		// Boxes & Consumables
 		public bool ShuffleBoxesContent { get; set; } = false;
